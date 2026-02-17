@@ -126,7 +126,7 @@ export const Workspace: React.FC = () => {
           disabled={liveStatus === 'connecting'}
           ariaLabel={isSessionActive ? 'Stop conversation' : 'Start voice conversation'}
         />
-        <p className="mt-3 text-sm text-studio-text-secondary">Tap mic or type to start Gemini Live</p>
+        <p className="mt-3 text-sm text-studio-text-secondary">Tap mic or type to start conversation</p>
       </div>
 
       {/* Live transcript (compact) */}
@@ -207,7 +207,7 @@ export const Workspace: React.FC = () => {
               type="text"
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
-              placeholder="Type to speak with Gemini Live..."
+              placeholder="Type to speak with Voice Assistant..."
               className="flex-1 bg-transparent text-studio-text-primary text-sm placeholder-studio-text-secondary focus:outline-none"
               aria-label="Type message"
             />

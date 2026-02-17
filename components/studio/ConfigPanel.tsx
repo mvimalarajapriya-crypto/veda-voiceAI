@@ -83,11 +83,10 @@ export const ConfigPanel: React.FC = () => {
             <button
               key={p.id}
               onClick={() => setPersona(p.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors border ${
-                persona === p.id
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors border ${persona === p.id
                   ? 'bg-studio-elevated border-studio-saffron/30 text-studio-text-primary'
                   : 'bg-studio-surface/50 border-transparent hover:bg-studio-elevated/50 text-studio-text-secondary hover:text-studio-text-primary border-studio-divider'
-              }`}
+                }`}
             >
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm ${p.iconColor}`}
@@ -135,9 +134,8 @@ export const ConfigPanel: React.FC = () => {
             <button
               key={v.name}
               onClick={() => setVoice(v.name)}
-              className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-colors ${
-                voice === v.name ? 'bg-studio-elevated text-studio-saffron border border-studio-saffron/30' : 'text-studio-text-secondary hover:bg-studio-elevated/50 border border-transparent'
-              }`}
+              className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-colors ${voice === v.name ? 'bg-studio-elevated text-studio-saffron border border-studio-saffron/30' : 'text-studio-text-secondary hover:bg-studio-elevated/50 border border-transparent'
+                }`}
             >
               <span className="font-medium">{v.name}</span>
               <span className="block text-[10px] opacity-70">{v.description}</span>
@@ -205,7 +203,7 @@ export const ConfigPanel: React.FC = () => {
                 onChange={(e) => setExpertModel(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg bg-studio-surface border border-studio-divider text-studio-text-primary text-xs focus:outline-none focus:border-studio-saffron/50"
               >
-                <option value="gemini-2.5-flash-native-audio-preview-12-2025">Gemini 2.5 Flash (Native Audio)</option>
+                <option value="gemini-2.5-flash-native-audio-preview-12-2025">Flash 2.5 (Native Audio)</option>
               </select>
             </div>
             <div>

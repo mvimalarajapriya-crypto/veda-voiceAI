@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { PERSONA_PROMPTS, UNIVERSAL_VOICE_RULES } from './personaPrompts';
 
 export type LiveStatus = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking' | 'error';
 
@@ -36,10 +37,10 @@ const DEFAULT_VOICE_PARAMS: VoiceParams = {
 const PERSIST_KEYS = ['persona', 'language', 'dialect', 'voice'] as const;
 
 export const PERSONAS = [
-  { id: 'priya', label: 'Priya', role: 'Customer Support', promptFragment: 'You are Priya, a helpful, professional customer support agent.', iconColor: 'bg-studio-blue-flag' },
-  { id: 'neha', label: 'Neha', role: 'Appointment Coordinator', promptFragment: 'You are Neha, a patient appointment coordinator.', iconColor: 'bg-purple-500' },
-  { id: 'rohan', label: 'Rohan', role: 'Sales Executive', promptFragment: 'You are Rohan, an energetic sales executive.', iconColor: 'bg-studio-saffron' },
-  { id: 'arjun', label: 'Arjun', role: 'General Assistant', promptFragment: 'You are Arjun, a versatile general assistant.', iconColor: 'bg-amber-500' },
+  { id: 'priya', label: 'Priya', role: 'Customer Support', iconColor: 'bg-studio-blue-flag' },
+  { id: 'neha', label: 'Neha', role: 'Appointment Coordinator', iconColor: 'bg-purple-500' },
+  { id: 'rohan', label: 'Rohan', role: 'Sales Executive', iconColor: 'bg-studio-saffron' },
+  { id: 'arjun', label: 'Arjun', role: 'General Assistant', iconColor: 'bg-amber-500' },
 ] as const;
 
 export const LANGUAGES = [
@@ -208,13 +209,17 @@ export const useVoiceStudioStore = create<VoiceStudioState>()(
       getSystemPrompt: () => {
         const s = get();
         if (s.expertMode && s.expertRawPrompt.trim()) return s.expertRawPrompt;
-        const persona = PERSONAS.find((p) => p.id === s.persona);
+        const personaId = s.persona;
         const lang = LANGUAGES.find((l) => l.id === s.language);
+        const dialectLabel = DIALECTS_BY_LANG[s.language]?.find((d) => d.id === s.dialect)?.label ?? s.dialect;
         const parts: string[] = [];
-        if (persona?.promptFragment) parts.push(persona.promptFragment);
+        const prompt = PERSONA_PROMPTS[personaId];
+        if (prompt) parts.push(prompt);
+        else parts.push(PERSONA_PROMPTS.priya);
+        parts.push(UNIVERSAL_VOICE_RULES);
         if (lang) parts.push(`Always respond in ${lang.label}.`);
-        parts.push(`Use the selected dialect where applicable.`);
-        return parts.join(' ');
+        parts.push(`Use the selected dialect where applicable (${dialectLabel}).`);
+        return parts.join('\n\n');
       },
     }),
     {
@@ -225,6 +230,19 @@ export const useVoiceStudioStore = create<VoiceStudioState>()(
         dialect: state.dialect,
         voice: state.voice,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (!state?.persona) return;
+        const legacyMap: Record<string, string> = {
+          maya: 'priya',
+          james: 'neha',
+          alex: 'rohan',
+          riley: 'arjun',
+        };
+        const migrated = legacyMap[state.persona];
+        if (migrated) {
+          state.persona = migrated;
+        }
+      },
     }
   )
 );
