@@ -63,8 +63,13 @@ export function useVoiceSession() {
     cleanedUpRef.current = false;
     setLiveStatus('connecting');
 
-    const apiKey = typeof process !== 'undefined' && process.env ? process.env.API_KEY : undefined;
+    // In Vite, process.env.API_KEY is replaced by the actual key string at build time
+    // thanks to the define plugin in vite.config.ts.
+    // We access it directly so the replacement can happen.
+    const apiKey = process.env.API_KEY;
+    
     if (!apiKey) {
+      console.error('API_KEY is missing. Please check your .env file and vite.config.ts');
       setLiveStatus('error');
       return;
     }
