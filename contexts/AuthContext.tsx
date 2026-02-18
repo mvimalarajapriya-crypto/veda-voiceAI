@@ -104,14 +104,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
     try {
-      const { data, error, status } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
         .select(`id, full_name, avatar_url`)
         .eq('id', user.id)
-        .single();
-      if (error && status !== 406) {
-        throw error;
-      }
+        .maybeSingle();
+      if (error) throw error;
       if (data) {
         setProfile(data);
       }
