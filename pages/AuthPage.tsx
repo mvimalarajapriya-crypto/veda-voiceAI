@@ -59,11 +59,14 @@ export const AuthPage: React.FC = () => {
     setGoogleLoading(true);
     setError(null);
     try {
+      const redirectTo =
+        (import.meta.env.VITE_APP_URL || window.location.origin).replace(/\/$/, '');
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           queryParams: { access_type: 'offline', prompt: 'consent' },
-          redirectTo: window.location.origin,
+          redirectTo,
         },
       });
 
