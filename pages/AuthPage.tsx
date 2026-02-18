@@ -21,7 +21,7 @@ export const AuthPage: React.FC = () => {
     } else if (hostname.startsWith('vedax')) {
       return { title: 'VEDA X', subtitle: 'DIAGNOSTIC REASONING' };
     }
-    return { title: 'VEDA Studio', subtitle: 'HEALTH INTELLIGENCE' };
+    return { title: 'VEDA Studio', subtitle: 'INTELLIGENT VOICE MODEL' };
   }, []);
 
   const handleAuth = async (e: React.FormEvent) => {
@@ -201,7 +201,7 @@ export const AuthPage: React.FC = () => {
       </div>
 
       <p className="mt-8 text-[10px] text-studio-text-secondary font-bold uppercase tracking-[0.2em] opacity-40 relative z-10">
-        Powered by VEDA Intelligence
+        Intelligent Voice Model
       </p>
     </div>
   );
