@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Message, StructuredResponse, ReasoningSummaryCard } from '../types';
-import { UserIcon, BrainCircuitIcon, AlertTriangleIcon, HeartPulseIcon, SparklesIcon, ClipboardListIcon, EyeIcon, EyeOffIcon, CopyIcon, CheckCircleIcon, InfoIcon, HabitIcon } from './icons';
+import { UserIcon, BrainCircuitIcon, AlertTriangleIcon, HeartPulseIcon, SparklesIcon, ClipboardListIcon, EyeIcon, EyeOffIcon, CopyIcon, CheckCircleIcon, InfoIcon, HabitIcon, CheckBadgeIcon } from './icons';
 import { useAuth } from '../contexts/AuthContext';
 
 interface MessageBubbleProps {
@@ -23,31 +23,31 @@ const ReasoningSummaryCardDisplay: React.FC<{ card: ReasoningSummaryCard }> = ({
 
   const handleCopy = () => {
     const summaryText = `
-Veda Visit Summary
+Veda Conversation Summary
 --------------------
 
-What to tell the doctor:
+Key Points:
 ${card.whatToTellTheDoctor}
 
-What this could mean:
+Analysis:
 ${card.whatThisCouldMean}
 
-Why this is being considered:
+Reasoning:
 ${card.why}
 
-Red Flags to Watch For:
+Critical Alerts:
 ${card.redFlags.map((f) => `- ${f}`).join('\n')}
 
-Safe Self-Care At Home:
+Recommendations:
 ${card.whatYouCanDoAtHome.map((f) => `- ${f}`).join('\n')}
 
-Ayurveda & Household Remedies:
+Additional Tips:
 ${card.ayurvedaAndHouseholdRemedies.map((f) => `- ${f}`).join('\n')}
 
-Small Habits for Recovery:
+Suggested Habits:
 ${card.smallHabitsForRecovery.map((f) => `- ${f}`).join('\n')}
 
-When to see a doctor:
+Recommended Actions:
 ${card.whenToSeeADoctor}
     `
       .trim()
@@ -77,19 +77,19 @@ ${card.whenToSeeADoctor}
         </button>
       </div>
 
-      <ReasoningCardSection title="What this could mean" icon={<BrainCircuitIcon className="w-5 h-5 text-studio-saffron" />}>
+      <ReasoningCardSection title="Analysis" icon={<BrainCircuitIcon className="w-5 h-5 text-studio-saffron" />}>
         <p>{card.whatThisCouldMean}</p>
       </ReasoningCardSection>
 
       {isDetailedView && (
         <>
-          <ReasoningCardSection title="Why Veda thinks this" icon={<InfoIcon className="w-5 h-5 text-studio-blue" />}>
+          <ReasoningCardSection title="Reasoning" icon={<InfoIcon className="w-5 h-5 text-studio-blue" />}>
             <p className="text-sm">
               <em>{card.why}</em>
             </p>
           </ReasoningCardSection>
 
-          <ReasoningCardSection title="Safe Self-Care" icon={<HeartPulseIcon className="w-5 h-5 text-studio-green" />}>
+          <ReasoningCardSection title="Recommendations" icon={<CheckBadgeIcon className="w-5 h-5 text-studio-green" />}>
             <ul className="list-disc list-inside space-y-1">
               {card.whatYouCanDoAtHome.map((item, i) => (
                 <li key={i}>{item}</li>
@@ -98,7 +98,7 @@ ${card.whenToSeeADoctor}
           </ReasoningCardSection>
 
           {card.ayurvedaAndHouseholdRemedies.length > 0 && (
-            <ReasoningCardSection title="Ayurveda & Household Remedies" icon={<SparklesIcon className="w-5 h-5 text-amber-400" />}>
+            <ReasoningCardSection title="Additional Tips" icon={<SparklesIcon className="w-5 h-5 text-amber-400" />}>
               <ul className="list-disc list-inside space-y-1">
                 {card.ayurvedaAndHouseholdRemedies.map((item, i) => (
                   <li key={i}>{item}</li>
@@ -108,7 +108,7 @@ ${card.whenToSeeADoctor}
           )}
 
           {card.smallHabitsForRecovery.length > 0 && (
-            <ReasoningCardSection title="Small Habits for Recovery" icon={<HabitIcon className="w-5 h-5 text-lime-400" />}>
+            <ReasoningCardSection title="Suggested Habits" icon={<HabitIcon className="w-5 h-5 text-lime-400" />}>
               <ul className="list-disc list-inside space-y-1">
                 {card.smallHabitsForRecovery.map((item, i) => (
                   <li key={i}>{item}</li>
@@ -119,7 +119,7 @@ ${card.whenToSeeADoctor}
         </>
       )}
 
-      <ReasoningCardSection title="Red Flags to Watch" icon={<AlertTriangleIcon className="w-5 h-5 text-studio-red" />}>
+      <ReasoningCardSection title="Critical Alerts" icon={<AlertTriangleIcon className="w-5 h-5 text-studio-red" />}>
         <ul className="list-disc list-inside space-y-1">
           {card.redFlags.map((flag, i) => (
             <li key={i}>{flag}</li>
@@ -127,12 +127,12 @@ ${card.whenToSeeADoctor}
         </ul>
       </ReasoningCardSection>
 
-      <ReasoningCardSection title="Next Steps" icon={<ClipboardListIcon className="w-5 h-5 text-studio-blue" />}>
+      <ReasoningCardSection title="Action Items" icon={<ClipboardListIcon className="w-5 h-5 text-studio-blue" />}>
         <p>
-          <strong>When to see a doctor:</strong> {card.whenToSeeADoctor}
+          <strong>Recommended Actions:</strong> {card.whenToSeeADoctor}
         </p>
         <p className="mt-2">
-          <strong>What to tell the doctor:</strong> {card.whatToTellTheDoctor}
+          <strong>Key Points:</strong> {card.whatToTellTheDoctor}
         </p>
       </ReasoningCardSection>
     </div>
@@ -159,13 +159,12 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
 
       <div className={`flex flex-col gap-2 ${isUser ? 'items-end' : 'items-start'}`}>
         <div
-          className={`relative p-4 rounded-studio-card max-w-2xl w-full shadow-studio-card border transition-colors ${
-            isUser
-              ? 'bg-studio-saffron/50 text-white rounded-br-none border-studio-saffron/30'
-              : isRedFlag
-                ? 'bg-studio-red/10 border-studio-red/30 text-studio-text-primary rounded-bl-none'
-                : 'studio-card rounded-bl-none'
-          }`}
+          className={`relative p-4 rounded-studio-card max-w-2xl w-full shadow-studio-card border transition-colors ${isUser
+            ? 'bg-studio-saffron/50 text-white rounded-br-none border-studio-saffron/30'
+            : isRedFlag
+              ? 'bg-studio-red/10 border-studio-red/30 text-studio-text-primary rounded-bl-none'
+              : 'studio-card rounded-bl-none'
+            }`}
         >
           {typeof message.content === 'object' && message.content !== null ? (
             <div>

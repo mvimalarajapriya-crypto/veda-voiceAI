@@ -24,7 +24,7 @@ export const CommandPalette: React.FC = () => {
 
   const actions: Action[] = useMemo(
     () => [
-      { id: 'persona', label: 'Change Persona', run: () => { setOpen(false); setLeftPanelOpen(true); setPersona('health-advisor'); } },
+      { id: 'persona', label: 'Change Persona', run: () => { setOpen(false); setLeftPanelOpen(true); setPersona('arjun'); } },
       { id: 'dialect', label: 'Change Dialect', run: () => { setOpen(false); setLeftPanelOpen(true); setDialect('in'); } },
       { id: 'expert', label: expertMode ? 'Exit Expert Mode' : 'Switch to Expert Mode', shortcut: 'E', run: () => { setExpertMode(!expertMode); setOpen(false); } },
       { id: 'test-voice', label: 'Test Voice', run: () => { setOpen(false); } },
@@ -104,11 +104,10 @@ export const CommandPalette: React.FC = () => {
                     type="button"
                     onClick={() => action.run()}
                     onMouseEnter={() => setSelectedIndex(i)}
-                    className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between ${
-                      i === selectedIndex
+                    className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between ${i === selectedIndex
                         ? 'bg-studio-elevated text-studio-saffron'
                         : 'text-studio-text-primary hover:bg-studio-elevated/50'
-                    }`}
+                      }`}
                   >
                     {action.label}
                     {action.shortcut && (

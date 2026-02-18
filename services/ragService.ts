@@ -15,7 +15,7 @@ async function describeImage(base64Data: string, mimeType: string): Promise<stri
             contents: [
                 {
                     parts: [
-                        { text: "Analyze this medical document or image. Extract all clinical text, findings, and symptoms. Provide a detailed summary suitable for a searchable medical knowledge base. If it's a lab report, list the markers and values." },
+                        { text: "Analyze this document or image. Extract all text and key information. Provide a detailed summary suitable for a searchable knowledge base." },
                         { inlineData: { data: base64Data, mimeType: mimeType } }
                     ]
                 }
@@ -24,7 +24,7 @@ async function describeImage(base64Data: string, mimeType: string): Promise<stri
         return response.text || "Image analyzed with no text results.";
     } catch (err) {
         console.error("Image analysis failed:", err);
-        return "Failed to extract medical information from image.";
+        return "Failed to extract information from image.";
     }
 }
 
@@ -43,7 +43,7 @@ export async function searchKnowledgeBase(query: string): Promise<string[]> {
     if (results.length === 0) {
         const { data: files } = await supabase.from('files').select('file_name');
         if (files && files.length > 0) {
-            return [`The patient has these documents: ${files.map(f => f.file_name).join(', ')}.`];
+            return [`The user has these documents: ${files.map(f => f.file_name).join(', ')}.`];
         }
     }
     return results;
@@ -99,7 +99,7 @@ export async function askQuestion(query: string, chatHistory: string = "", image
     try {
         const contextChunks = await searchKnowledgeBase(query);
         const contextString = contextChunks.length > 0 
-            ? `\n\n[USER'S HEALTH RECORDS]:\n${contextChunks.join('\n---\n')}\n[END RECORDS]`
+            ? `\n\n[USER'S DOCUMENTS]:\n${contextChunks.join('\n---\n')}\n[END DOCUMENTS]`
             : "\n\n(Note: No specific matching records found for this query.)";
 
         const responseSchema = {
@@ -107,7 +107,7 @@ export async function askQuestion(query: string, chatHistory: string = "", image
             properties: {
                 summary: {
                     type: Type.STRING,
-                    description: "A warm, comforting response in the USER'S SAME LANGUAGE. Explain things simply."
+                    description: "A helpful, intelligent response in the USER'S SAME LANGUAGE."
                 },
                 reasoningCard: {
                     type: Type.OBJECT,
@@ -129,12 +129,12 @@ export async function askQuestion(query: string, chatHistory: string = "", image
         };
         
         const promptText = `
-        You are Veda, a kind health guide for patients.
+        You are Veda, an intelligent voice assistant.
         
         CRITICAL RULES:
         1. LANGUAGE: Respond in the EXACT SAME LANGUAGE as the user's question.
         2. NO JARGON: Use simple, everyday words. 
-        3. RECORDS: Use the provided [USER'S HEALTH RECORDS] immediately if they relate to the user's concern.
+        3. RECORDS: Use the provided [USER'S DOCUMENTS] immediately if they relate to the user's concern.
         
         CONTEXT FROM RECORDS:
         ${contextString}
@@ -142,7 +142,7 @@ export async function askQuestion(query: string, chatHistory: string = "", image
         CHAT HISTORY:
         ${chatHistory}
         
-        PATIENT'S CONCERN: "${query}"
+        USER'S QUERY: "${query}"
         `;
 
         const contents: any[] = [];
