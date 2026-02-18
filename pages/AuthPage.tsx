@@ -59,8 +59,9 @@ export const AuthPage: React.FC = () => {
     setGoogleLoading(true);
     setError(null);
     try {
-      const redirectTo =
-        (import.meta.env.VITE_APP_URL || window.location.origin).replace(/\/$/, '');
+      // Always use current origin so user returns to this site (e.g. veda-build-for-india.vercel.app).
+      // This URL must be allowlisted in Supabase → Auth → URL Configuration → Redirect URLs.
+      const redirectTo = window.location.origin;
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
